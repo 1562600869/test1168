@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>摩斯电码练习工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>摩斯电码练习工具</h1>
+            <p class="subtitle">学习并掌握摩斯电码</p>
+        </header>
+
+        <div class="practice-section">
+            <div class="char-display">
+                <span id="currentChar">?</span>
+            </div>
+            
+            <div class="audio-control">
+                <button id="playAudioBtn" class="audio-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    播放音频
+                </button>
+            </div>
+
+            <div class="input-section">
+                <input type="text" id="morseInput" placeholder="输入摩斯电码 (如 .- -...)" autocomplete="off">
+                <p class="hint">使用 . 和 - ，回车提交</p>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-value" id="accuracy">0%</div>
+                    <div class="stat-label">本次正确率</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalPractice">0</div>
+                    <div class="stat-label">练习次数</div>
+                </div>
+            </div>
+
+            <div class="weakest-chars">
+                <h3>需要加强练习</h3>
+                <div id="weakestList" class="weakest-list">
+                    <span class="empty-hint">暂无数据</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="heatmap-section">
+            <h3>正确率热力图</h3>
+            <canvas id="heatmapCanvas" width="420" height="280"></canvas>
+        </div>
+
+        <div class="reference-section">
+            <h3>摩斯电码对照表</h3>
+            <div id="referenceTable" class="reference-table"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
